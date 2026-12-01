@@ -12,6 +12,119 @@ header{background:#171612;border-bottom:1px solid #39352d;padding:16px 0}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{color:#c9a96e;font-size:22px;font-weight:bold;letter-spacing:2px}
 .links{display:flex;gap:18px;color:#b9b0a1;font-size:14px}
+.btn{background:#c9a96e;color:#17140e;border:none;padding:10px 16px;font-weight:bold;cursor:pointer;border-radius:2px;display:inline-block}
+<span data-en="Cart:" data-ar="السلة:">Cart:</span> <strong id="cart">0</strong>
+<button class="lang" id="langBtn" type="button">العربية</button>
+</div>
+</div>
+</header>
+
+<section>
+<div class="wrap">
+<h1 id="heroTitle">Your Career. <span>Your Identity.</span></h1>
+<p data-en="Choose a ready template or request a custom CV tailored to your goals." data-ar="اختر قالباً جاهزاً أو اطلب سيرة ذاتية مخصصة تناسب طموحك.">Choose a ready template or request a custom CV tailored to your goals.</p>
+<a class="btn" href="#templates" data-en="Explore templates" data-ar="تصفح القوالب">Explore templates</a>
+</div>
+</section>
+
+<section id="templates">
+<div class="wrap">
+<h2 data-en="CV Templates" data-ar="قوالب السير الذاتية">CV Templates</h2>
+<div class="grid">
+<div class="card">
+<h3 data-en="Executive CV" data-ar="السيرة التنفيذية">Executive CV</h3>
+<p data-en="For experienced professionals and leaders." data-ar="لأصحاب الخبرات والمناصب القيادية.">For experienced professionals and leaders.</p>
+<div class="price" data-en="10 KWD" data-ar="10 د.ك">10 KWD</div>
+<button class="btn out add" type="button" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
+</div>
+<div class="card">
+<h3 data-en="Modern Minimal" data-ar="العصري البسيط">Modern Minimal</h3>
+<p data-en="Clean and recruiter-friendly layout." data-ar="تصميم نظيف وسهل القراءة لأنظمة التوظيف.">Clean and recruiter-friendly layout.</p>
+<div class="price" data-en="5 KWD" data-ar="5 د.ك">5 KWD</div>
+<button class="btn out add" type="button" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
+</div>
+<div class="card">
+<h3 data-en="Classic Gold" data-ar="الكلاسيكي الذهبي">Classic Gold</h3>
+<p data-en="Elegant layout with subtle gold accents." data-ar="تصميم أنيق بلمسات ذهبية هادئة.">Elegant layout with subtle gold accents.</p>
+<div class="price" data-en="7 KWD" data-ar="7 د.ك">7 KWD</div>
+<button class="btn out add" type="button" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="services">
+<div class="wrap">
+<h2 data-en="Services" data-ar="خدماتنا">Services</h2>
+<div class="grid">
+<div class="card">
+<h3 data-en="Ready CVs" data-ar="قوالب جاهزة">Ready CVs</h3>
+<p data-en="Arabic and English resume templates." data-ar="قوالب جاهزة باللغتين العربية والإنجليزية.">Arabic and English resume templates.</p>
+</div>
+<div class="card">
+<h3 data-en="Custom CV Writing" data-ar="إعداد سيرة مخصصة">Custom CV Writing</h3>
+<p data-en="Written around your education and experience." data-ar="تُصمم وتُكتب حسب مؤهلاتك وخبراتك.">Written around your education and experience.</p>
+</div>
+<div class="card">
+<h3 data-en="Cover Letters" data-ar="خطابات التقديم">Cover Letters</h3>
+<p data-en="Tailored cover letter for your target job." data-ar="خطاب تقديم مخصص للوظيفة المستهدفة.">Tailored cover letter for your target job.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="custom">
+<div class="wrap">
+<h2 data-en="Request a Custom CV" data-ar="اطلب سيرتك الذاتية">Request a Custom CV</h2>
+<form id="reqForm" action="https://formspree.io/f/xoedgjjd" method="POST">
+<div class="row">
+<input required name="name" placeholder="Full name / الاسم الكامل">
+<input required name="contact" placeholder="Email or WhatsApp / الإيميل أو الواتساب">
+</div>
+<div class="row">
+<select name="language">
+<option value="English">English</option>
+<option value="Arabic">العربية</option>
+<option value="Both">Both / كلاهما</option>
+</select>
+<select name="service">
+<option value="Custom CV">Custom CV / سيرة مخصصة</option>
+<option value="CV + Cover Letter">CV + Cover Letter / سيرة + خطاب</option>
+<option value="CV Review">CV Review / مراجعة سيرة</option>
+</select>
+</div>
+<textarea name="details" placeholder="Education, experience, target job... / المؤهل، الخبرة، الوظيفة المطلوبة..."></textarea>
+<button class="btn" id="sendBtn" type="submit" data-en="Send Request" data-ar="إرسال الطلب">Send Request</button>
+<div id="status"></div>
+</form>
+</div>
+</section>
+
+<footer>
+<div class="wrap">ÉLITE CV — © 2026</div>
+</footer>
+
+<script>
+let lang = 'en', count = 0;
+const heroTitle = document.getElementById('heroTitle');
+document.getElementById('langBtn').addEventListener('click', () => {
+  
+
+في ‫ثلاثاء، 1 ديسمبر، 2026 في 10:24 م‬‏، كتب ‪Maryam Alahmed <maryamalahmed73@gmail.com>‬‏:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÉLITE CV</title>
+<style>
+body{margin:0;background:#11110f;color:#f3eee4;font-family:Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1050px,92%);margin:auto}
+header{background:#171612;border-bottom:1px solid #39352d;padding:16px 0}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{color:#c9a96e;font-size:22px;font-weight:bold;letter-spacing:2px}
+.links{display:flex;gap:18px;color:#b9b0a1;font-size:14px}
 .btn{background:#c9a96e;color:#17140e;border:none;padding:10px 16px;font-weight:bold;cursor:pointer;border-radius:2px}
 .btn.out{background:transparent;color:#c9a96e;border:1px solid #c9a96e}
 .lang{background:#11110f;color:#f3eee4;border:1px solid #39352d;padding:8px 12px;cursor:pointer}
