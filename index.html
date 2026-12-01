@@ -15,6 +15,38 @@ line-height: 1.6;
 }
 a { color: inherit; text-decoration: none; }
 .wrap { width: min(1050px, 92%); margin: auto; }
+header {
+background: #171612;
+border-bottom: 1px solid #39352d;
+padding: 16px 0;
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+flex-wrap: wrap;
+}
+.logo {
+color: #c9a96e;
+font-size: 22px;
+font-weight: bold;
+letter-spacing: 2px;
+}
+.links { display: flex; gap: 18px; color: #b9b0a1; font-size: 14px; }
+.btn {
+background: #c9a96e;
+color: #17140e;
+border: none;
+padding: 10px 16px;
+font-weight: bold;
+cursor: pointer;
+border-radius: 2px;
+display: inline-block;
+}
+.btn.out {
+background: transparent;
+color: #c9a96e;
 border: 1px solid #c9a96e;
 }
 .lang, .cart-btn {
@@ -39,6 +71,12 @@ border: 1px solid #c9a96e;
 border-radius: 4px;
 padding: 20px;
 box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+cursor: pointer;
+transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.preview-card:hover {
+transform: translateY(-2px);
+border-color: #171612;
 }
 .preview-top {
 display: flex;
@@ -96,6 +134,7 @@ padding: 18px;
 border-radius: 3px;
 }
 .price { color: #c9a96e; font-weight: bold; margin: 10px 0; }
+.num { unicode-bidi: isolate; }
 form { display: grid; gap: 12px; max-width: 620px; }
 input, select, textarea {
 width: 100%;
@@ -192,13 +231,13 @@ flex-wrap: wrap;
 <a class="btn" href="#templates" data-en="Choose a package" data-ar="اختر باقتك">Choose a package</a>
 </div>
 
-<div class="preview-card">
+<div class="preview-card" id="quickPreviewCard" role="button" tabindex="0">
 <div class="preview-top">
 <div>
-<div class="preview-name" data-en="Fast-Track Career Kit" data-ar="حزمة التقديم السريع">Fast-Track Career Kit</div>
-<div class="preview-role" data-en="24–48h Delivery • ATS & LinkedIn Ready" data-ar="تسليم خلال 24–48 ساعة • جاهز للتوظيف">24–48h Delivery • ATS & LinkedIn Ready</div>
+<div class="preview-name" data-en="Fast Track CV" data-ar="السيرة السريعة">Fast Track CV</div>
+<div class="preview-role" data-en="24–48h Delivery • Click to Select" data-ar="تسليم خلال 24–48 ساعة • اضغط لاختيارها">24–48h Delivery • Click to Select</div>
 </div>
-<span class="preview-tag" data-en="24–48h" data-ar="سريع">24–48h</span>
+<span class="preview-tag" data-en="10 KWD" data-ar="10 د.ك">10 KWD</span>
 </div>
 <div class="preview-block">
 <strong data-en="Recruiter-Ready CV" data-ar="سيرة ذاتية واضحة">Recruiter-Ready CV</strong>
@@ -220,22 +259,22 @@ flex-wrap: wrap;
 <h2 data-en="Career Packages" data-ar="باقات التقديم السريع">Career Packages</h2>
 <div class="grid">
 <div class="card">
-<h3 data-en="Fast Track CV" data-ar="السيرة السريعة">Fast Track CV</h3>
-<p data-en="ATS-ready CV tailored to your target role and delivered in 24–48 hours." data-ar="سيرة ذاتية متوافقة مع أنظمة التوظيف ومصاغة لهدفك الوظيفي خلال 24–48 ساعة.">ATS-ready CV tailored to your target role and delivered in 24–48 hours.</p>
-<div class="price" data-en="5 KWD" data-ar="5 د.ك">5 KWD</div>
-<button class="btn out add" type="button" data-name-en="Fast Track CV" data-name-ar="السيرة السريعة" data-price="5" data-en="Select package" data-ar="اختر الباقة">Select package</button>
+<h3 data-en="Ready Editable Template" data-ar="قالب جاهز للتعبئة">Ready Editable Template</h3>
+<p data-en="Clean editable layout so you can fill your details and apply immediately." data-ar="قالب أنيق وسهل التعديل لتعبئة بياناتك والتقديم فوراً.">Clean editable layout so you can fill your details and apply immediately.</p>
+<div class="price"><span class="num">5</span> <span data-en="KWD" data-ar="د.ك">KWD</span></div>
+<button class="btn out add" type="button" data-name-en="Ready Editable Template" data-name-ar="قالب جاهز للتعبئة" data-price="5" data-service-value="Ready Editable Template" data-en="Select package" data-ar="اختر الباقة">Select package</button>
 </div>
 <div class="card">
 <h3 data-en="Complete Apply Pack" data-ar="باقة التقديم الكاملة">Complete Apply Pack</h3>
 <p data-en="ATS CV + tailored cover letter + LinkedIn profile optimization." data-ar="سيرة ذاتية + خطاب تقديم مخصص + تحسين حساب LinkedIn.">ATS CV + tailored cover letter + LinkedIn profile optimization.</p>
-<div class="price" data-en="10 KWD" data-ar="10 د.ك">10 KWD</div>
-<button class="btn out add" type="button" data-name-en="Complete Apply Pack" data-name-ar="باقة التقديم الكاملة" data-price="10" data-en="Select package" data-ar="اختر الباقة">Select package</button>
+<div class="price"><span class="num">7</span> <span data-en="KWD" data-ar="د.ك">KWD</span></div>
+<button class="btn out add" type="button" data-name-en="Complete Apply Pack" data-name-ar="باقة التقديم الكاملة" data-price="7" data-service-value="Complete Apply Pack" data-en="Select package" data-ar="اختر الباقة">Select package</button>
 </div>
 <div class="card">
-<h3 data-en="Ready Editable Template" data-ar="قالب جاهز للتعبئة">Ready Editable Template</h3>
-<p data-en="Clean editable layout so you can fill your details and apply immediately." data-ar="قالب أنيق وسهل التعديل لتعبئة بياناتك والتقديم فوراً.">Clean editable layout so you can fill your details and apply immediately.</p>
-<div class="price" data-en="7 KWD" data-ar="7 د.ك">7 KWD</div>
-<button class="btn out add" type="button" data-name-en="Ready Editable Template" data-name-ar="قالب جاهز للتعبئة" data-price="7" data-en="Select package" data-ar="اختر الباقة">Select package</button>
+<h3 data-en="Fast Track CV" data-ar="السيرة السريعة">Fast Track CV</h3>
+<p data-en="ATS-ready CV tailored to your target role and delivered in 24–48 hours." data-ar="سيرة ذاتية متوافقة مع أنظمة التوظيف ومصاغة لهدفك الوظيفي خلال 24–48 ساعة.">ATS-ready CV tailored to your target role and delivered in 24–48 hours.</p>
+<div class="price"><span class="num">10</span> <span data-en="KWD" data-ar="د.ك">KWD</span></div>
+<button class="btn out add" type="button" data-name-en="Fast Track CV" data-name-ar="السيرة السريعة" data-price="10" data-service-value="Fast Track CV" data-en="Select package" data-ar="اختر الباقة">Select package</button>
 </div>
 </div>
 </div>
@@ -276,10 +315,10 @@ flex-wrap: wrap;
 <option value="Arabic">العربية</option>
 <option value="Both">Both / كلاهما</option>
 </select>
-<select name="service">
-<option value="Fast Track CV">Fast Track CV / السيرة السريعة</option>
-<option value="Complete Apply Pack">Complete Apply Pack / باقة التقديم الكاملة</option>
+<select id="serviceSelect" name="service">
 <option value="Ready Editable Template">Ready Editable Template / قالب جاهز للتعبئة</option>
+<option value="Complete Apply Pack">Complete Apply Pack / باقة التقديم الكاملة</option>
+<option value="Fast Track CV">Fast Track CV / السيرة السريعة</option>
 </select>
 </div>
 <textarea id="detailsBox" name="details" placeholder="Target job, current role or education, timeline... / الوظيفة المستهدفة، المؤهل أو الخبرة، وأي تفاصيل تهمك..."></textarea>
@@ -316,6 +355,7 @@ const cartTitleEl = document.getElementById("cartTitle");
 const proceedCartBtn = document.getElementById("proceedCartBtn");
 const closeCartBtn = document.getElementById("closeCartBtn");
 const selectedPackageInput = document.getElementById("selectedPackageInput");
+const serviceSelect = document.getElementById("serviceSelect");
 
 function syncSelectedPackage() {
 if (cart.length === 0) {
@@ -348,13 +388,24 @@ const unit = lang === "ar" ? "د.ك" : "KWD";
 const removeLabel = lang === "ar" ? "حذف" : "Remove";
 return `
 <div class="cart-item">
-<span>${itemName} — <strong>${item.price} ${unit}</strong></span>
+<span>${itemName} — <strong><span class="num">${item.price}</span> ${unit}</strong></span>
 <button class="remove-btn" type="button" onclick="removeItem(${idx})">${removeLabel}</button>
 </div>
 `;
 }).join("");
 
-cartTotalEl.textContent = lang === "ar" ? `الإجمالي: ${total} د.ك` : `Total: ${total} KWD`;
+cartTotalEl.innerHTML = lang === "ar"
+? `الإجمالي: <span class="num">${total}</span> د.ك`
+: `Total: <span class="num">${total}</span> KWD`;
+}
+
+function selectPackageAndGoToForm(pkg) {
+cart.push(pkg);
+if (pkg.serviceValue) {
+serviceSelect.value = pkg.serviceValue;
+}
+renderCart();
+document.getElementById("custom").scrollIntoView({ behavior: "smooth" });
 }
 
 window.removeItem = function(idx) {
@@ -378,13 +429,21 @@ renderCart();
 
 document.querySelectorAll(".add").forEach((btn) => {
 btn.addEventListener("click", () => {
-cart.push({
+selectPackageAndGoToForm({
 nameEn: btn.dataset.nameEn,
 nameAr: btn.dataset.nameAr,
-price: Number(btn.dataset.price)
+price: Number(btn.dataset.price),
+serviceValue: btn.dataset.serviceValue
 });
-renderCart();
-document.getElementById("custom").scrollIntoView({ behavior: "smooth" });
+});
+});
+
+document.getElementById("quickPreviewCard").addEventListener("click", () => {
+selectPackageAndGoToForm({
+nameEn: "Fast Track CV",
+nameAr: "السيرة السريعة",
+price: 10,
+serviceValue: "Fast Track CV"
 });
 });
 
@@ -449,413 +508,4 @@ renderCart();
 </html>
 
 
-في ‫ثلاثاء، 1 ديسمبر، 2026 في 10:29 م‬‏، كتب ‪Mariam Alahmad <mariamalahmad204@gmail.com>‬‏:
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ÉLITE CV</title>
-<style>
-body{margin:0;background:#11110f;color:#f3eee4;font-family:Arial,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1050px,92%);margin:auto}
-header{background:#171612;border-bottom:1px solid #39352d;padding:16px 0}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{color:#c9a96e;font-size:22px;font-weight:bold;letter-spacing:2px}
-.links{display:flex;gap:18px;color:#b9b0a1;font-size:14px}
-.btn{background:#c9a96e;color:#17140e;border:none;padding:10px 16px;font-weight:bold;cursor:pointer;border-radius:2px;display:inline-block}
-.btn.out{background:transparent;color:#c9a96e;border:1px solid #c9a96e}
-.lang{background:#11110f;color:#f3eee4;border:1px solid #39352d;padding:8px 12px;cursor:pointer}
-section{padding:56px 0}
-h1{font-size:40px;margin:10px 0;color:#f3eee4}
-h1 span{color:#c9a96e}
-h2{font-size:28px;margin:0 0 18px;color:#f3eee4}
-p{color:#b9b0a1}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:#1b1a17;border:1px solid #39352d;padding:18px;border-radius:3px}
-.price{color:#c9a96e;font-weight:bold;margin:10px 0}
-form{display:grid;gap:12px;max-width:620px}
-input,select,textarea{width:100%;padding:11px;background:#171612;color:#f3eee4;border:1px solid #39352d;border-radius:2px;box-sizing:border-box}
-textarea{min-height:95px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#status{color:#c9a96e;font-size:14px;min-height:20px}
-footer{border-top:1px solid #39352d;padding:22px 0;color:#b9b0a1;font-size:13px}
-[dir=rtl] body{text-align:right}
-@media(max-width:760px){.grid,.row{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header>
-<div class="wrap nav">
-<a class="logo" href="#">ÉLITE CV</a>
-<div class="links">
-<a href="#templates" data-en="Templates" data-ar="القوالب">Templates</a>
-<a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
-<a href="#custom" data-en="Custom CV" data-ar="سيرة مخصصة">Custom CV</a>
-</div>
-<div>
-<span data-en="Cart:" data-ar="السلة:">Cart:</span> <strong id="cart">0</strong>
-<button class="lang" id="langBtn" type="button">العربية</button>
-</div>
-</div>
-</header>
 
-<section>
-<div class="wrap">
-<h1 id="heroTitle">Your Career. <span>Your Identity.</span></h1>
-<p data-en="Choose a ready template or request a custom CV tailored to your goals." data-ar="اختر قالباً جاهزاً أو اطلب سيرة ذاتية مخصصة تناسب طموحك.">Choose a ready template or request a custom CV tailored to your goals.</p>
-<a class="btn" href="#templates" data-en="Explore templates" data-ar="تصفح القوالب">Explore templates</a>
-</div>
-</section>
-
-<section id="templates">
-<div class="wrap">
-<h2 data-en="CV Templates" data-ar="قوالب السير الذاتية">CV Templates</h2>
-<div class="grid">
-<div class="card">
-<h3 data-en="Executive CV" data-ar="السيرة التنفيذية">Executive CV</h3>
-<p data-en="For experienced professionals and leaders." data-ar="لأصحاب الخبرات والمناصب القيادية.">For experienced professionals and leaders.</p>
-<div class="price" data-en="10 KWD" data-ar="10 د.ك">10 KWD</div>
-<button class="btn out add" type="button" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
-</div>
-<div class="card">
-<h3 data-en="Modern Minimal" data-ar="العصري البسيط">Modern Minimal</h3>
-<p data-en="Clean and recruiter-friendly layout." data-ar="تصميم نظيف وسهل القراءة لأنظمة التوظيف.">Clean and recruiter-friendly layout.</p>
-<div class="price" data-en="5 KWD" data-ar="5 د.ك">5 KWD</div>
-<button class="btn out add" type="button" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
-</div>
-<div class="card">
-<h3 data-en="Classic Gold" data-ar="الكلاسيكي الذهبي">Classic Gold</h3>
-<p data-en="Elegant layout with subtle gold accents." data-ar="تصميم أنيق بلمسات ذهبية هادئة.">Elegant layout with subtle gold accents.</p>
-<div class="price" data-en="7 KWD" data-ar="7 د.ك">7 KWD</div>
-<button class="btn out add" type="button" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
-</div>
-</div>
-</div>
-</section>
-
-<section id="services">
-<div class="wrap">
-<h2 data-en="Services" data-ar="خدماتنا">Services</h2>
-<div class="grid">
-<div class="card">
-<h3 data-en="Ready CVs" data-ar="قوالب جاهزة">Ready CVs</h3>
-<p data-en="Arabic and English resume templates." data-ar="قوالب جاهزة باللغتين العربية والإنجليزية.">Arabic and English resume templates.</p>
-</div>
-<div class="card">
-<h3 data-en="Custom CV Writing" data-ar="إعداد سيرة مخصصة">Custom CV Writing</h3>
-<p data-en="Written around your education and experience." data-ar="تُصمم وتُكتب حسب مؤهلاتك وخبراتك.">Written around your education and experience.</p>
-</div>
-<div class="card">
-<h3 data-en="Cover Letters" data-ar="خطابات التقديم">Cover Letters</h3>
-<p data-en="Tailored cover letter for your target job." data-ar="خطاب تقديم مخصص للوظيفة المستهدفة.">Tailored cover letter for your target job.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="custom">
-<div class="wrap">
-<h2 data-en="Request a Custom CV" data-ar="اطلب سيرتك الذاتية">Request a Custom CV</h2>
-<form id="reqForm" action="https://formspree.io/f/xoedgjjd" method="POST">
-<div class="row">
-<input required name="name" placeholder="Full name / الاسم الكامل">
-<input required name="contact" placeholder="Email or WhatsApp / الإيميل أو الواتساب">
-</div>
-<div class="row">
-<select name="language">
-<option value="English">English</option>
-<option value="Arabic">العربية</option>
-<option value="Both">Both / كلاهما</option>
-</select>
-<select name="service">
-<option value="Custom CV">Custom CV / سيرة مخصصة</option>
-<option value="CV + Cover Letter">CV + Cover Letter / سيرة + خطاب</option>
-<option value="CV Review">CV Review / مراجعة سيرة</option>
-</select>
-</div>
-<textarea name="details" placeholder="Education, experience, target job... / المؤهل، الخبرة، الوظيفة المطلوبة..."></textarea>
-<button class="btn" id="sendBtn" type="submit" data-en="Send Request" data-ar="إرسال الطلب">Send Request</button>
-<div id="status"></div>
-</form>
-</div>
-</section>
-
-<footer>
-<div class="wrap">ÉLITE CV — © 2026</div>
-</footer>
-
-<script>
-let lang = 'en', count = 0;
-const heroTitle = document.getElementById('heroTitle');
-document.getElementById('langBtn').addEventListener('click', () => {
-  
-
-في ‫ثلاثاء، 1 ديسمبر، 2026 في 10:24 م‬‏، كتب ‪Maryam Alahmed <maryamalahmed73@gmail.com>‬‏:
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ÉLITE CV</title>
-<style>
-body{margin:0;background:#11110f;color:#f3eee4;font-family:Arial,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1050px,92%);margin:auto}
-header{background:#171612;border-bottom:1px solid #39352d;padding:16px 0}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{color:#c9a96e;font-size:22px;font-weight:bold;letter-spacing:2px}
-.links{display:flex;gap:18px;color:#b9b0a1;font-size:14px}
-.btn{background:#c9a96e;color:#17140e;border:none;padding:10px 16px;font-weight:bold;cursor:pointer;border-radius:2px}
-.btn.out{background:transparent;color:#c9a96e;border:1px solid #c9a96e}
-.lang{background:#11110f;color:#f3eee4;border:1px solid #39352d;padding:8px 12px;cursor:pointer}
-section{padding:56px 0}
-h1{font-size:40px;margin:10px 0;color:#f3eee4}
-h1 span{color:#c9a96e}
-h2{font-size:28px;margin:0 0 18px;color:#f3eee4}
-p{color:#b9b0a1}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:#1b1a17;border:1px solid #39352d;padding:18px;border-radius:3px}
-.price{color:#c9a96e;font-weight:bold;margin:10px 0}
-form{display:grid;gap:12px;max-width:620px}
-input,select,textarea{width:100%;padding:11px;background:#171612;color:#f3eee4;border:1px solid #39352d;border-radius:2px;box-sizing:border-box}
-textarea{min-height:95px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#status{color:#c9a96e;font-size:14px;min-height:20px}
-footer{border-top:1px solid #39352d;padding:22px 0;color:#b9b0a1;font-size:13px}
-[dir=rtl] body{text-align:right}
-@media(max-width:760px){.grid,.row{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header>
-<div class="wrap nav">
-<a class="logo" href="#">ÉLITE CV</a>
-<div class="links">
-<a href="#templates" data-en="Templates" data-ar="القوالب">Templates</a>
-<a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
-<a href="#custom" data-en="Custom CV" data-ar="سيرة مخصصة">Custom CV</a>
-</div>
-<div>
-<span data-en="Cart:" data-ar="السلة:
-
-
-في ‫ثلاثاء، 1 ديسمبر، 2026 في 10:07 م‬‏، كتب ‪Mariam Alahmad <mariamalahmad204@gmail.com>‬‏:
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Premium CV templates and personalized resume writing services.">
-<title>ÉLITE CV — Your Career, Your Identity</title>
-<style>
-:root{--bg:#11110f;--panel:#1b1a17;--gold:#c9a96e;--cream:#f3eee4;--muted:#b9b0a1;--line:#39352d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,Arial,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:#11110feF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-family:Georgia,serif;letter-spacing:4px;color:var(--gold);font-size:24px}.navlinks{display:flex;gap:25px;color:var(--muted);font-size:14px}.actions{display:flex;gap:10px;align-items:center}
-.btn{border:1px solid var(--gold);background:var(--gold);color:#17140e;padding:11px 18px;border-radius:2px;font-weight:700;cursor:pointer;display:inline-block}.btn.outline{background:transparent;color:var(--gold)}.btn:disabled{opacity:.6;cursor:not-allowed}.lang{background:transparent;color:var(--cream);border:1px solid var(--line);padding:8px 12px;cursor:pointer}
-.hero{padding:88px 0 72px;background:radial-gradient(ellipse at 80% 25%,#5a482b44,transparent 45%),linear-gradient(130deg,#151410,#11110f)}
-.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:700}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
-h1{font:clamp(42px,6vw,72px)/1.05 Georgia,serif;font-weight:400;margin:18px 0;color:var(--cream)}h1 em{color:var(--gold);font-style:normal}.hero p{color:var(--muted);max-width:540px;font-size:17px}.hero-visual{border:1px solid #7a6544;padding:18px;background:#1a1915;box-shadow:20px 20px 0 #302719}
-.paper{background:#f7f4ed;color:#28251f;min-height:340px;padding:28px 30px;position:relative}.paper:before{content:"";display:block;width:62px;height:5px;background:var(--gold);margin-bottom:20px}.paper h3{font:26px Georgia;margin:0}.paper small{letter-spacing:2px;color:#8a7048}.paper hr{border:0;border-top:1px solid #d7d0c3;margin:17px 0}.paper .lines{height:7px;background:#d9d4ca;margin:10px 0;width:90%}.paper .lines.short{width:55%}.paper .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-section{padding:76px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}h2{font:38px Georgia;font-weight:400;margin:8px 0}.sub{color:var(--muted);max-width:540px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:var(--panel);border:1px solid var(--line);padding:16px}.preview{background:#f5f1e8;color:#24221d;height:235px;padding:20px;overflow:hidden}.preview .bar{height:5px;background:#b99a63;width:35%;margin-bottom:15px}.preview h3{font:20px Georgia;margin:0}.preview .tiny{font-size:8px;letter-spacing:1px;color:#88714b}.preview .rule{height:1px;background:#d5cec0;margin:12px 0}.preview .fake{height:5px;background:#ddd7cc;margin:7px 0;width:88%}.preview .fake.s{width:55%}.card h3{font:22px Georgia;margin:14px 0 3px}.price{color:var(--gold);font-weight:700;margin-bottom:8px}.card p{color:var(--muted);font-size:13px;margin:4px 0 14px}.card .btn{width:100%;text-align:center}
-.service{border:1px solid var(--line);padding:28px;background:linear-gradient(145deg,#1d1b16,#151410)}.service .num{color:var(--gold);font:30px Georgia}.service h3{font:24px Georgia}.service p{color:var(--muted);font-size:14px}
-.band{background:#201d16;border-top:1px solid #51432d;border-bottom:1px solid #51432d;text-align:center;padding:54px 20px}.band h2{color:var(--gold)}
-form{display:grid;gap:13px;max-width:680px}label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;background:#171612;border:1px solid var(--line);color:var(--cream);padding:12px;margin-top:5px;border-radius:2px}textarea{min-height:110px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}.status{font-size:13px;color:var(--gold);min-height:20px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-#cartCount{color:var(--gold);font-weight:700}.toast{position:fixed;bottom:20px;right:20px;background:var(--gold);color:#17140e;padding:12px 18px;display:none;z-index:20;font-weight:700}
-[dir=rtl] body,[dir=rtl] .navlinks{text-align:right}[dir=rtl] .hero-grid{direction:rtl}[dir=rtl] .section-head{direction:rtl}[dir=rtl] .toast{right:auto;left:20px}
-@media(max-width:800px){.navlinks{display:none}.hero-grid{grid-template-columns:1fr;gap:35px}.grid{grid-template-columns:1fr 1fr}.hero{padding:58px 0}.section-head{display:block}}
-@media(max-width:540px){.grid{grid-template-columns:1fr}.formrow{grid-template-columns:1fr}.actions .btn{padding:9px 11px}.logo{font-size:20px}}
-</style>
-</head>
-<body>
-<header><div class="wrap nav">
-<a class="logo" href="#">ÉLITE CV</a>
-<nav class="navlinks"><a href="#templates" data-en="Templates" data-ar="القوالب">Templates</a><a href="#services" data-en="Services" data-ar="خدماتنا">Services</a><a href="#custom" data-en="Custom CV" data-ar="سيرة مخصصة">Custom CV</a></nav>
-<div class="actions"><span data-en="Cart" data-ar="السلة">Cart</span> <span id="cartCount">0</span><button class="lang" id="langBtn">العربية</button></div>
-</div></header>
-<main>
-<section class="hero"><div class="wrap hero-grid">
-<div><div class="eyebrow" data-en="Premium CV Studio" data-ar="استوديو السير الذاتية الاحترافي">Premium CV Studio</div>
-<h1 data-en-html="Your Career.<br><em>Your Identity.</em>" data-ar-html="مسيرتك المهنية،<br><em>بهويتك المميزة.</em>">Your Career.<br><em>Your Identity.</em></h1>
-<p data-en="Stand out with a polished, professional CV. Choose a ready-made template or let us create a resume tailored to your goals." data-ar="تميّز بسيرة ذاتية احترافية وأنيقة. اختر قالباً جاهزاً أو اطلب منا إعداد سيرة مخصصة تناسب طموحك.">Stand out with a polished, professional CV. Choose a ready-made template or let us create a resume tailored to your goals.</p>
-<a class="btn" href="#templates" data-en="Explore CV designs" data-ar="اكتشف التصاميم">Explore CV designs</a>
-</div>
-<div class="hero-visual"><div class="paper"><h3>MARIAM A.</h3><small>COMPUTER MAINTENANCE</small><hr><div class="cols"><div><b>PROFILE</b><div class="lines"></div><div class="lines"></div><div class="lines short"></div><br><b>EDUCATION</b><div class="lines"></div><div class="lines short"></div></div><div><b>SKILLS</b><div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="lines short"></div><br><b>EXPERIENCE</b><div class="lines"></div><div class="lines short"></div></div></div></div></div>
-</div></section>
-<section id="templates"><div class="wrap"><div class="section-head"><div><div class="eyebrow" data-en="The collection" data-ar="مجموعتنا">The collection</div><h2 data-en="Find your style" data-ar="اختَر أسلوبك">Find your style</h2><p class="sub" data-en="Elegant, clear and recruiter-friendly layouts." data-ar="تصاميم أنيقة وواضحة ومناسبة لمسؤولي التوظيف.">Elegant, clear and recruiter-friendly layouts.</p></div></div>
-<div class="grid">
-<article class="card"><div class="preview"><div class="bar"></div><h3>Executive</h3><div class="tiny">LEADERSHIP • EXPERIENCE</div><div class="rule"></div><div class="fake"></div><div class="fake"></div><div class="fake s"></div><div class="rule"></div><div class="fake"></div><div class="fake s"></div></div><h3 data-en="Executive CV" data-ar="السيرة التنفيذية">Executive CV</h3><p data-en="A refined layout for experienced professionals." data-ar="تصميم راقٍ لأصحاب الخبرات المهنية.">A refined layout for experienced professionals.</p><div class="price" data-en="10 KWD" data-ar="10 د.ك">10 KWD</div><button class="btn outline add" data-product="Executive CV" data-en="Add to basket" data-ar="أضف للسلة">Add to basket</button></article>
-<article class="card"><div class="preview"><div class="bar" style="width:22%"></div><h3>Modern Minimal</h3><div class="tiny">PROFILE / SKILLS / EDUCATION</div><div class="rule"></div><div class="fake"></div><div class="fake s"></div><div class="fake"></div><div class="rule"></div><div class="fake"></div><div class="fake"></div></div><h3 data-en="Modern Minimal" data-ar="العصري البسيط">Modern Minimal</h3><p data-en="A clean, ATS-conscious design for any career stage." data-ar="تصميم بسيط ومنظم لمختلف المراحل المهنية.">A clean, ATS-conscious design for any career stage.</p><div class="price" data-en="5 KWD" data-ar="5 د.ك">5 KWD</div><button class="btn outline add" data-product="Modern Minimal" data-en="Add to basket" data-ar="أضف للسلة">Add to basket</button></article>
-<article class="card"><div class="preview"><div class="bar" style="width:48%"></div><h3>Classic Gold</h3><div class="tiny">CAREER • ACHIEVEMENTS</div><div class="rule"></div><div class="fake"></div><div class="fake"></div><div class="fake s"></div><div class="rule"></div><div class="fake"></div><div class="fake s"></div></div><h3 data-en="Classic Gold" data-ar="الكلاسيكي الذهبي">Classic Gold</h3><p data-en="A timeless professional look with subtle gold details." data-ar="مظهر مهني كلاسيكي بلمسات ذهبية هادئة.">A timeless professional look with subtle gold details.</p><div class="price" data-en="7 KWD" data-ar="7 د.ك">7 KWD</div><button class="btn outline add" data-product="Classic Gold" data-en="Add to basket" data-ar="أضف للسلة">Add to basket</button></article>
-</div>
-</div></section>
-<div class="band"><div class="eyebrow" data-en="More than a template" data-ar="أكثر من مجرد قالب">More than a template</div><h2 data-en="A CV that tells your story." data-ar="سيرة تروي قصتك المهنية.">A CV that tells your story.</h2><p class="sub" style="margin:0 auto" data-en="Thoughtful structure. Clear language. A confident first impression." data-ar="تنظيم مدروس، لغة واضحة، وانطباع أول يعبّر عنك بثقة.">Thoughtful structure. Clear language. A confident first impression.</p></div>
-<section id="services"><div class="wrap"><div class="eyebrow" data-en="What we offer" data-ar="ماذا نقدم">What we offer</div><h2 data-en="Our services" data-ar="خدماتنا">Our services</h2><div class="grid">
-<div class="service"><div class="num">01</div><h3 data-en="Ready-made CVs" data-ar="قوالب جاهزة">Ready-made CVs</h3><p data-en="Downloadable resume layouts in Arabic and English." data-ar="قوالب سير ذاتية قابلة للتنزيل بالعربية والإنجليزية.">Downloadable resume layouts in Arabic and English.</p></div>
-<div class="service"><div class="num">02</div><h3 data-en="Custom CV Writing" data-ar="إعداد سيرة مخصصة">Custom CV Writing</h3><p data-en="A resume prepared around your education, skills and career goals." data-ar="سيرة ذاتية تُعد وفق تعليمك ومهاراتك وأهدافك المهنية.">A resume prepared around your education, skills and career goals.</p></div>
-<div class="service"><div class="num">03</div><h3 data-en="Cover Letters" data-ar="خطابات التقديم">Cover Letters</h3><p data-en="A tailored introduction for the role you want." data-ar="خطاب تقديم مخصص للوظيفة التي تطمح إليها.">A tailored introduction for the role you want.</p></div>
-</div></div></section>
-<section id="custom"><div class="wrap"><div class="eyebrow" data-en="Made for you" data-ar="مصممة لك">Made for you</div><h2 data-en="Request a custom CV" data-ar="اطلب سيرتك الذاتية المخصصة">Request a custom CV</h2><p class="sub" data-en="Fill in your details below and we will get back to you shortly." data-ar="أدخل بياناتك أدناه وسنتواصل معك في أقرب وقت.">Fill in your details below and we will get back to you shortly.</p>
-<form id="requestForm" action="https://formspree.io/f/xoedgjjd" method="POST"><div class="formrow"><label><span data-en="Full name" data-ar="الاسم الكامل">Full name</span><input required name="name" placeholder="Your name"></label><label><span data-en="Email or WhatsApp" data-ar="البريد الإلكتروني أو الواتساب">Email or WhatsApp</span><input required name="contact" placeholder="name@example.com / 5xxxxxxx"></label></div>
-<div class="formrow"><label><span data-en="Preferred language" data-ar="لغة السيرة">Preferred language</span><select name="language"><option value="English">English</option><option value="Arabic">العربية</option><option value="Both">كلاهما / Both</option></select></label><label><span data-en="Service" data-ar="الخدمة المطلوبة">Service</span><select name="service"><option value="Custom CV">سيرة ذاتية مخصصة / Custom CV</option><option value="CV + Cover Letter">سيرة + خطاب تقديم / CV + Cover Letter</option><option value="CV Review">مراجعة سيرة / CV Review</option></select></label></div>
-<label><span data-en="Tell us about your request" data-ar="اكتب تفاصيل طلبك">Tell us about your request</span><textarea name="details" placeholder="Education, experience, target role..."></textarea></label>
-<button class="btn" id="submitBtn" type="submit" data-en="Send request" data-ar="إرسال الطلب">Send request</button><div class="status" id="formStatus"></div>
-</form></div></section>
-</main>
-<footer><div class="wrap foot"><span class="logo">ÉLITE CV</span><span data-en="Your Career. Your Identity." data-ar="مسيرتك المهنية، بهويتك المميزة.">Your Career. Your Identity.</span><span>© 2026 ÉLITE CV</span></div></footer>
-<div class="toast" id="toast"></div>
-<script>
-let lang='en',count=0;
-const toast=document.getElementById('toast');
-function showToast(en,ar){toast.textContent=lang==='en'?en:ar;toast.style.display='block';setTimeout(()=>toast.style.display='none',2800)}
-document.getElementById('langBtn').addEventListener('click',()=>{
-lang=lang==='en'?'ar':'en';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);
-document.querySelectorAll('[data-en-html]').forEach(el=>el.innerHTML=el.dataset[lang+'Html']);
-document.getElementById('langBtn').textContent=lang==='en'?'العربية':'English';
-});
-document.querySelectorAll('.add').forEach(btn=>btn.addEventListener('click',()=>{count++;document.getElementById('cartCount').textContent=count;showToast('Added to basket.','تمت الإضافة إلى السلة.')}));
-const form=document.getElementById('requestForm');
-const statusEl=document.getElementById('formStatus');
-const submitBtn=document.getElementById('submitBtn');
-form.addEventListener('submit',async e=>{
-e.preventDefault();
-submitBtn.disabled=true;
-statusEl.textContent=lang==='en'?'Sending your request...':'جاري إرسال طلبك...';
-try{
-const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
-if(res.ok){
-form.reset();
-statusEl.textContent=lang==='en'?'Request received! We will contact you soon.':'تم استلام طلبك بنجاح! سنتواصل معك قريباً.';
-showToast('Request sent successfully!','تم إرسال طلبك بنجاح!');
-}else{
-statusEl.textContent=lang==='en'?'Something went wrong. Please try again.':'حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.';
-}
-}catch{
-statusEl.textContent=lang==='en'?'Connection error. Please try again.':'تعذّر الاتصال، يرجى المحاولة مرة أخرى.';
-}finally{
-submitBtn.disabled=false;
-}
-});
-</script>
-</body></html>
-
-في ‫ثلاثاء، 1 ديسمبر، 2026 في 9:55 م‬‏، كتب ‪Maryam Alahmed <maryamalahmed73@gmail.com>‬‏:
-[https://mariamalahmad204-cmd.github.io/mariamalahmad204-cmd.github.io-/](https://mariamalahmad204-cmd.github.io/mariamalahmad204-cmd.github.io-/)
-
-
-
-في ‫ثلاثاء، 1 ديسمبر، 2026 في 9:53 م‬‏، كتب ‪Mariam Alahmad <mariamalahmad204@gmail.com>‬‏:
-[https://mariamalahmad204-cmd.github.io/mariamalahmad204-cmd.github.io-/](https://mariamalahmad204-cmd.github.io/mariamalahmad204-cmd.github.io-/)
-
-
-
-في ‫ثلاثاء، 1 ديسمبر، 2026 في 9:46 م‬‏، كتب ‪Maryam Alahmed <maryamalahmed73@gmail.com>‬‏:
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Premium CV templates and personalized resume writing services.">
-<title>ÉLITE CV — Your Career, Your Identity</title>
-<style>
-:root{--bg:#11110f;--panel:#1b1a17;--gold:#c9a96e;--cream:#f3eee4;--muted:#b9b0a1;--line:#39352d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,Arial,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:#11110feF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-family:Georgia,serif;letter-spacing:4px;color:var(--gold);font-size:24px}.navlinks{display:flex;gap:25px;color:var(--muted);font-size:14px}.actions{display:flex;gap:10px;align-items:center}
-.btn{border:1px solid var(--gold);background:var(--gold);color:#17140e;padding:11px 18px;border-radius:2px;font-weight:700;cursor:pointer;display:inline-block}.btn.outline{background:transparent;color:var(--gold)}.btn:disabled{opacity:.6;cursor:not-allowed}.lang{background:transparent;color:var(--cream);border:1px solid var(--line);padding:8px 12px;cursor:pointer}
-.hero{padding:88px 0 72px;background:radial-gradient(ellipse at 80% 25%,#5a482b44,transparent 45%),linear-gradient(130deg,#151410,#11110f)}
-.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:700}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
-h1{font:clamp(42px,6vw,72px)/1.05 Georgia,serif;font-weight:400;margin:18px 0;color:var(--cream)}h1 em{color:var(--gold);font-style:normal}.hero p{color:var(--muted);max-width:540px;font-size:17px}.hero-visual{border:1px solid #7a6544;padding:18px;background:#1a1915;box-shadow:20px 20px 0 #302719}
-.paper{background:#f7f4ed;color:#28251f;min-height:340px;padding:28px 30px;position:relative}.paper:before{content:"";display:block;width:62px;height:5px;background:var(--gold);margin-bottom:20px}.paper h3{font:26px Georgia;margin:0}.paper small{letter-spacing:2px;color:#8a7048}.paper hr{border:0;border-top:1px solid #d7d0c3;margin:17px 0}.paper .lines{height:7px;background:#d9d4ca;margin:10px 0;width:90%}.paper .lines.short{width:55%}.paper .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-section{padding:76px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}h2{font:38px Georgia;font-weight:400;margin:8px 0}.sub{color:var(--muted);max-width:540px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:var(--panel);border:1px solid var(--line);padding:16px}.preview{background:#f5f1e8;color:#24221d;height:235px;padding:20px;overflow:hidden}.preview .bar{height:5px;background:#b99a63;width:35%;margin-bottom:15px}.preview h3{font:20px Georgia;margin:0}.preview .tiny{font-size:8px;letter-spacing:1px;color:#88714b}.preview .rule{height:1px;background:#d5cec0;margin:12px 0}.preview .fake{height:5px;background:#ddd7cc;margin:7px 0;width:88%}.preview .fake.s{width:55%}.card h3{font:22px Georgia;margin:14px 0 3px}.price{color:var(--gold);font-weight:700}.card p{color:var(--muted);font-size:13px;margin:4px 0 14px}.card .btn{width:100%;text-align:center}
-.service{border:1px solid var(--line);padding:28px;background:linear-gradient(145deg,#1d1b16,#151410)}.service .num{color:var(--gold);font:30px Georgia}.service h3{font:24px Georgia}.service p{color:var(--muted);font-size:14px}
-.band{background:#201d16;border-top:1px solid #51432d;border-bottom:1px solid #51432d;text-align:center;padding:54px 20px}.band h2{color:var(--gold)}
-form{display:grid;gap:13px;max-width:680px}label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;background:#171612;border:1px solid var(--line);color:var(--cream);padding:12px;margin-top:5px;border-radius:2px}textarea{min-height:110px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}.status{font-size:13px;color:var(--gold);min-height:20px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-#cartCount{color:var(--gold);font-weight:700}.toast{position:fixed;bottom:20px;right:20px;background:var(--gold);color:#17140e;padding:12px 18px;display:none;z-index:20;font-weight:700}
-[dir=rtl] body,[dir=rtl] .navlinks{text-align:right}[dir=rtl] .hero-grid{direction:rtl}[dir=rtl] .section-head{direction:rtl}[dir=rtl] .toast{right:auto;left:20px}
-@media(max-width:800px){.navlinks{display:none}.hero-grid{grid-template-columns:1fr;gap:35px}.grid{grid-template-columns:1fr 1fr}.hero{padding:58px 0}.section-head{display:block}}
-@media(max-width:540px){.grid{grid-template-columns:1fr}.formrow{grid-template-columns:1fr}.actions .btn{padding:9px 11px}.logo{font-size:20px}}
-</style>
-</head>
-<body>
-<header><div class="wrap nav">
-<a class="logo" href="#">ÉLITE CV</a>
-<nav class="navlinks"><a href="#templates" data-en="Templates" data-ar="القوالب">Templates</a><a href="#services" data-en="Services" data-ar="خدماتنا">Services</a><a href="#custom" data-en="Custom CV" data-ar="سيرة مخصصة">Custom CV</a></nav>
-<div class="actions"><span data-en="Cart" data-ar="السلة">Cart</span> <span id="cartCount">0</span><button class="lang" id="langBtn">العربية</button></div>
-</div></header>
-<main>
-<section class="hero"><div class="wrap hero-grid">
-<div><div class="eyebrow" data-en="Premium CV Studio" data-ar="استوديو السير الذاتية الاحترافي">Premium CV Studio</div>
-<h1 data-en-html="Your Career.<br><em>Your Identity.</em>" data-ar-html="مسيرتك المهنية،<br><em>بهويتك المميزة.</em>">Your Career.<br><em>Your Identity.</em></h1>
-<p data-en="Stand out with a polished, professional CV. Choose a ready-made template or let us create a resume tailored to your goals." data-ar="تميّز بسيرة ذاتية احترافية وأنيقة. اختر قالباً جاهزاً أو اطلب منا إعداد سيرة مخصصة تناسب طموحك.">Stand out with a polished, professional CV. Choose a ready-made template or let us create a resume tailored to your goals.</p>
-<a class="btn" href="#templates" data-en="Explore CV designs" data-ar="اكتشف التصاميم">Explore CV designs</a>
-</div>
-<div class="hero-visual"><div class="paper"><h3>MARIAM A.</h3><small>COMPUTER MAINTENANCE</small><hr><div class="cols"><div><b>PROFILE</b><div class="lines"></div><div class="lines"></div><div class="lines short"></div><br><b>EDUCATION</b><div class="lines"></div><div class="lines short"></div></div><div><b>SKILLS</b><div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="lines short"></div><br><b>EXPERIENCE</b><div class="lines"></div><div class="lines short"></div></div></div></div></div>
-</div></section>
-<section id="templates"><div class="wrap"><div class="section-head"><div><div class="eyebrow" data-en="The collection" data-ar="مجموعتنا">The collection</div><h2 data-en="Find your style" data-ar="اختَر أسلوبك">Find your style</h2><p class="sub" data-en="Elegant, clear and recruiter-friendly layouts." data-ar="تصاميم أنيقة وواضحة ومناسبة لمسؤولي التوظيف.">Elegant, clear and recruiter-friendly layouts.</p></div></div>
-<div class="grid">
-<article class="card"><div class="preview"><div class="bar"></div><h3>Executive</h3><div class="tiny">LEADERSHIP • EXPERIENCE</div><div class="rule"></div><div class="fake"></div><div class="fake"></div><div class="fake s"></div><div class="rule"></div><div class="fake"></div><div class="fake s"></div></div><h3 data-en="Executive CV" data-ar="السيرة التنفيذية">Executive CV</h3><p data-en="A refined layout for experienced professionals." data-ar="تصميم راقٍ لأصحاب الخبرات المهنية.">A refined layout for experienced professionals.</p><div class="price" data-en="Coming soon" data-ar="قريباً">Coming soon</div><button class="btn outline add" data-product="Executive CV" data-en="Add to basket" data-ar="أضف للسلة">Add to basket</button></article>
-<article class="card"><div class="preview"><div class="bar" style="width:22%"></div><h3>Modern Minimal</h3><div class="tiny">PROFILE / SKILLS / EDUCATION</div><div class="rule"></div><div class="fake"></div><div class="fake s"></div><div class="fake"></div><div class="rule"></div><div class="fake"></div><div class="fake"></div></div><h3 data-en="Modern Minimal" data-ar="العصري البسيط">Modern Minimal</h3><p data-en="A clean, ATS-conscious design for any career stage." data-ar="تصميم بسيط ومنظم لمختلف المراحل المهنية.">A clean, ATS-conscious design for any career stage.</p><div class="price" data-en="Coming soon" data-ar="قريباً">Coming soon</div><button class="btn outline add" data-product="Modern Minimal" data-en="Add to basket" data-ar="أضف للسلة">Add to basket</button></article>
-<article class="card"><div class="preview"><div class="bar" style="width:48%"></div><h3>Classic Gold</h3><div class="tiny">CAREER • ACHIEVEMENTS</div><div class="rule"></div><div class="fake"></div><div class="fake"></div><div class="fake s"></div><div class="rule"></div><div class="fake"></div><div class="fake s"></div></div><h3 data-en="Classic Gold" data-ar="الكلاسيكي الذهبي">Classic Gold</h3><p data-en="A timeless professional look with subtle gold details." data-ar="مظهر مهني كلاسيكي بلمسات ذهبية هادئة.">A timeless professional look with subtle gold details.</p><div class="price" data-en="Coming soon" data-ar="قريباً">Coming soon</div><button class="btn outline add" data-product="Classic Gold" data-en="Add to basket" data-ar="أضف للسلة">Add to basket</button></article>
-</div>
-</div></section>
-<div class="band"><div class="eyebrow" data-en="More than a template" data-ar="أكثر من مجرد قالب">More than a template</div><h2 data-en="A CV that tells your story." data-ar="سيرة تروي قصتك المهنية.">A CV that tells your story.</h2><p class="sub" style="margin:0 auto" data-en="Thoughtful structure. Clear language. A confident first impression." data-ar="تنظيم مدروس، لغة واضحة، وانطباع أول يعبّر عنك بثقة.">Thoughtful structure. Clear language. A confident first impression.</p></div>
-<section id="services"><div class="wrap"><div class="eyebrow" data-en="What we offer" data-ar="ماذا نقدم">What we offer</div><h2 data-en="Our services" data-ar="خدماتنا">Our services</h2><div class="grid">
-<div class="service"><div class="num">01</div><h3 data-en="Ready-made CVs" data-ar="قوالب جاهزة">Ready-made CVs</h3><p data-en="Downloadable resume layouts in Arabic and English." data-ar="قوالب سير ذاتية قابلة للتنزيل بالعربية والإنجليزية.">Downloadable resume layouts in Arabic and English.</p></div>
-<div class="service"><div class="num">02</div><h3 data-en="Custom CV Writing" data-ar="إعداد سيرة مخصصة">Custom CV Writing</h3><p data-en="A resume prepared around your education, skills and career goals." data-ar="سيرة ذاتية تُعد وفق تعليمك ومهاراتك وأهدافك المهنية.">A resume prepared around your education, skills and career goals.</p></div>
-<div class="service"><div class="num">03</div><h3 data-en="Cover Letters" data-ar="خطابات التقديم">Cover Letters</h3><p data-en="A tailored introduction for the role you want." data-ar="خطاب تقديم مخصص للوظيفة التي تطمح إليها.">A tailored introduction for the role you want.</p></div>
-</div></div></section>
-<section id="custom"><div class="wrap"><div class="eyebrow" data-en="Made for you" data-ar="مصممة لك">Made for you</div><h2 data-en="Request a custom CV" data-ar="اطلب سيرتك الذاتية المخصصة">Request a custom CV</h2><p class="sub" data-en="Fill in your details below and we will get back to you shortly." data-ar="أدخل بياناتك أدناه وسنتواصل معك في أقرب وقت.">Fill in your details below and we will get back to you shortly.</p>
-<form id="requestForm" action="https://formspree.io/f/xoedgjjd" method="POST"><div class="formrow"><label><span data-en="Full name" data-ar="الاسم الكامل">Full name</span><input required name="name" placeholder="Your name"></label><label><span data-en="Email or WhatsApp" data-ar="البريد الإلكتروني أو الواتساب">Email or WhatsApp</span><input required name="contact" placeholder="name@example.com / 5xxxxxxx"></label></div>
-<div class="formrow"><label><span data-en="Preferred language" data-ar="لغة السيرة">Preferred language</span><select name="language"><option value="English">English</option><option value="Arabic">العربية</option><option value="Both">كلاهما / Both</option></select></label><label><span data-en="Service" data-ar="الخدمة المطلوبة">Service</span><select name="service"><option value="Custom CV">سيرة ذاتية مخصصة / Custom CV</option><option value="CV + Cover Letter">سيرة + خطاب تقديم / CV + Cover Letter</option><option value="CV Review">مراجعة سيرة / CV Review</option></select></label></div>
-<label><span data-en="Tell us about your request" data-ar="اكتب تفاصيل طلبك">Tell us about your request</span><textarea name="details" placeholder="Education, experience, target role..."></textarea></label>
-<button class="btn" id="submitBtn" type="submit" data-en="Send request" data-ar="إرسال الطلب">Send request</button><div class="status" id="formStatus"></div>
-</form></div></section>
-</main>
-<footer><div class="wrap foot"><span class="logo">ÉLITE CV</span><span data-en="Your Career. Your Identity." data-ar="مسيرتك المهنية، بهويتك المميزة.">Your Career. Your Identity.</span><span>© 2026 ÉLITE CV</span></div></footer>
-<div class="toast" id="toast"></div>
-<script>
-let lang='en',count=0;
-const toast=document.getElementById('toast');
-function showToast(en,ar){toast.textContent=lang==='en'?en:ar;toast.style.display='block';setTimeout(()=>toast.style.display='none',2800)}
-document.getElementById('langBtn').addEventListener('click',()=>{
-lang=lang==='en'?'ar':'en';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);
-document.querySelectorAll('[data-en-html]').forEach(el=>el.innerHTML=el.dataset[lang+'Html']);
-document.getElementById('langBtn').textContent=lang==='en'?'العربية':'English';
-});
-document.querySelectorAll('.add').forEach(btn=>btn.addEventListener('click',()=>{count++;document.getElementById('cartCount').textContent=count;showToast('Added to basket.','تمت الإضافة إلى السلة.')}));
-const form=document.getElementById('requestForm');
-const statusEl=document.getElementById('formStatus');
-const submitBtn=document.getElementById('submitBtn');
-form.addEventListener('submit',async e=>{
-e.preventDefault();
-submitBtn.disabled=true;
-statusEl.textContent=lang==='en'?'Sending your request...':'جاري إرسال طلبك...';
-try{
-const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
-if(res.ok){
-form.reset();
-statusEl.textContent=lang==='en'?'Request received! We will contact you soon.':'تم استلام طلبك بنجاح! سنتواصل معك قريباً.';
-showToast('Request sent successfully!','تم إرسال طلبك بنجاح!');
-}else{
-statusEl.textContent=lang==='en'?'Something went wrong. Please try again.':'حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.';
-}
-}catch{
-statusEl.textContent=lang==='en'?'Connection error. Please try again.':'تعذّر الاتصال، يرجى المحاولة مرة أخرى.';
-}finally{
-submitBtn.disabled=false;
-}
-});
-</script>
-</body></html>
