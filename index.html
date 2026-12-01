@@ -49,12 +49,13 @@
       color: #c9a96e;
       border: 1px solid #c9a96e;
     }
-    .lang {
+    .lang, .cart-btn {
       background: #11110f;
       color: #f3eee4;
       border: 1px solid #39352d;
       padding: 8px 12px;
       cursor: pointer;
+      border-radius: 2px;
     }
     section { padding: 54px 0; }
     h1 { font-size: 40px; margin: 10px 0; color: #f3eee4; }
@@ -87,6 +88,48 @@
       color: #b9b0a1;
       font-size: 13px;
     }
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: min(460px, 100%);
+      background: #1b1a17;
+      border: 1px solid #39352d;
+      border-radius: 4px;
+      padding: 20px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #39352d;
+      font-size: 14px;
+    }
+    .remove-btn {
+      background: transparent;
+      color: #e08a7a;
+      border: 1px solid #5a3832;
+      padding: 4px 8px;
+      cursor: pointer;
+      border-radius: 2px;
+      font-size: 12px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
     [dir="rtl"] body { text-align: right; }
     @media (max-width: 760px) {
       .grid, .row { grid-template-columns: 1fr; }
@@ -103,8 +146,10 @@
         <a href="#custom" data-en="Custom CV" data-ar="سيرة مخصصة">Custom CV</a>
       </div>
       <div>
-        <span data-en="Cart:" data-ar="السلة:">Cart:</span>
-        <strong id="cart">0</strong>
+        <button class="cart-btn" id="openCartBtn" type="button">
+          <span data-en="Cart:" data-ar="السلة:">Cart:</span>
+          <strong id="cart">0</strong>
+        </button>
         <button class="lang" id="langBtn" type="button">العربية</button>
       </div>
     </div>
@@ -126,19 +171,19 @@
           <h3 data-en="Executive CV" data-ar="السيرة التنفيذية">Executive CV</h3>
           <p data-en="For experienced professionals and leaders." data-ar="لأصحاب الخبرات والمناصب القيادية.">For experienced professionals and leaders.</p>
           <div class="price" data-en="10 KWD" data-ar="10 د.ك">10 KWD</div>
-          <button class="btn out add" type="button" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
+          <button class="btn out add" type="button" data-name-en="Executive CV" data-name-ar="السيرة التنفيذية" data-price="10" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
         </div>
         <div class="card">
           <h3 data-en="Modern Minimal" data-ar="العصري البسيط">Modern Minimal</h3>
           <p data-en="Clean and recruiter-friendly layout." data-ar="تصميم نظيف وسهل القراءة لأنظمة التوظيف.">Clean and recruiter-friendly layout.</p>
           <div class="price" data-en="5 KWD" data-ar="5 د.ك">5 KWD</div>
-          <button class="btn out add" type="button" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
+          <button class="btn out add" type="button" data-name-en="Modern Minimal" data-name-ar="العصري البسيط" data-price="5" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
         </div>
         <div class="card">
           <h3 data-en="Classic Gold" data-ar="الكلاسيكي الذهبي">Classic Gold</h3>
           <p data-en="Elegant layout with subtle gold accents." data-ar="تصميم أنيق بلمسات ذهبية هادئة.">Elegant layout with subtle gold accents.</p>
           <div class="price" data-en="7 KWD" data-ar="7 د.ك">7 KWD</div>
-          <button class="btn out add" type="button" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
+          <button class="btn out add" type="button" data-name-en="Classic Gold" data-ar="الكلاسيكي الذهبي" data-price="7" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
         </div>
       </div>
     </div>
@@ -168,6 +213,7 @@
     <div class="wrap">
       <h2 data-en="Request a Custom CV" data-ar="اطلب سيرتك الذاتية">Request a Custom CV</h2>
       <form id="reqForm" action="https://formspree.io/f/xoedgjjd" method="POST">
+        <input type="hidden" id="selectedPackageInput" name="selected_package" value="None (Custom only)" />
         <div class="row">
           <input required name="name" placeholder="Full name / الاسم الكامل" />
           <input required name="contact" placeholder="Email or WhatsApp / الإيميل أو الواتساب" />
@@ -184,7 +230,7 @@
             <option value="CV Review">CV Review / مراجعة سيرة</option>
           </select>
         </div>
-        <textarea name="details" placeholder="Education, experience, target job... / المؤهل، الخبرة، الوظيفة المطلوبة..."></textarea>
+        <textarea id="detailsBox" name="details" placeholder="Education, experience, target job... / المؤهل، الخبرة، الوظيفة المطلوبة..."></textarea>
         <button class="btn" id="sendBtn" type="submit" data-en="Send Request" data-ar="إرسال الطلب">Send Request</button>
         <div id="status"></div>
       </form>
@@ -195,9 +241,74 @@
     <div class="wrap">ÉLITE CV — © 2026</div>
   </footer>
 
+  <div class="modal-bg" id="cartModal">
+    <div class="modal-box">
+      <h2 id="cartTitle" style="margin-bottom:10px;">Shopping Cart</h2>
+      <div id="cartItems"></div>
+      <div class="price" id="cartTotal" style="margin-top:14px;">Total: 0 KWD</div>
+      <div class="modal-actions">
+        <button class="btn" id="proceedCartBtn" type="button">Continue to Request</button>
+        <button class="btn out" id="closeCartBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    let lang = "en", count = 0;
+    let lang = "en";
+    const cart = [];
     const heroTitle = document.getElementById("heroTitle");
+    const cartModal = document.getElementById("cartModal");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const cartTitleEl = document.getElementById("cartTitle");
+    const proceedCartBtn = document.getElementById("proceedCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const selectedPackageInput = document.getElementById("selectedPackageInput");
+
+    function syncSelectedPackage() {
+      if (cart.length === 0) {
+        selectedPackageInput.value = "None (Custom only)";
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      const list = cart.map((item) => `${item.nameAr} / ${item.nameEn} (${item.price} KWD)`).join("، ");
+      selectedPackageInput.value = `${list} | Total: ${total} KWD`;
+    }
+
+    function renderCart() {
+      document.getElementById("cart").textContent = cart.length;
+      cartTitleEl.textContent = lang === "ar" ? "سلة المشتريات" : "Shopping Cart";
+      proceedCartBtn.textContent = lang === "ar" ? "إتمام الطلب" : "Continue to Request";
+      closeCartBtn.textContent = lang === "ar" ? "إغلاق" : "Close";
+      syncSelectedPackage();
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<p>${lang === "ar" ? "السلة فارغة حالياً." : "Your cart is currently empty."}</p>`;
+        cartTotalEl.textContent = lang === "ar" ? "الإجمالي: 0 د.ك" : "Total: 0 KWD";
+        return;
+      }
+
+      let total = 0;
+      cartItemsEl.innerHTML = cart.map((item, idx) => {
+        total += item.price;
+        const itemName = lang === "ar" ? item.nameAr : item.nameEn;
+        const unit = lang === "ar" ? "د.ك" : "KWD";
+        const removeLabel = lang === "ar" ? "حذف" : "Remove";
+        return `
+          <div class="cart-item">
+            <span>${itemName} — <strong>${item.price} ${unit}</strong></span>
+            <button class="remove-btn" type="button" onclick="removeItem(${idx})">${removeLabel}</button>
+          </div>
+        `;
+      }).join("");
+
+      cartTotalEl.textContent = lang === "ar" ? `الإجمالي: ${total} د.ك` : `Total: ${total} KWD`;
+    }
+
+    window.removeItem = function(idx) {
+      cart.splice(idx, 1);
+      renderCart();
+    };
 
     document.getElementById("langBtn").addEventListener("click", () => {
       lang = lang === "en" ? "ar" : "en";
@@ -210,13 +321,38 @@
         el.textContent = el.dataset[lang];
       });
       document.getElementById("langBtn").textContent = lang === "en" ? "العربية" : "English";
+      renderCart();
     });
 
     document.querySelectorAll(".add").forEach((btn) => {
       btn.addEventListener("click", () => {
-        count += 1;
-        document.getElementById("cart").textContent = count;
+        cart.push({
+          nameEn: btn.dataset.nameEn,
+          nameAr: btn.dataset.nameAr,
+          price: Number(btn.dataset.price)
+        });
+        renderCart();
+        document.getElementById("custom").scrollIntoView({ behavior: "smooth" });
       });
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCart();
+      cartModal.classList.add("open");
+    });
+
+    closeCartBtn.addEventListener("click", () => {
+      cartModal.classList.remove("open");
+    });
+
+    cartModal.addEventListener("click", (e) => {
+      if (e.target === cartModal) cartModal.classList.remove("open");
+    });
+
+    proceedCartBtn.addEventListener("click", () => {
+      syncSelectedPackage();
+      cartModal.classList.remove("open");
+      document.getElementById("custom").scrollIntoView({ behavior: "smooth" });
     });
 
     const form = document.getElementById("reqForm");
@@ -225,6 +361,7 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      syncSelectedPackage();
       sendBtn.disabled = true;
       statusBox.textContent = lang === "en" ? "Sending..." : "جاري الإرسال...";
       try {
@@ -235,6 +372,8 @@
         });
         if (res.ok) {
           form.reset();
+          cart.length = 0;
+          renderCart();
           statusBox.textContent = lang === "en"
             ? "Request sent successfully!"
             : "تم إرسال طلبك بنجاح!";
@@ -251,6 +390,8 @@
         sendBtn.disabled = false;
       }
     });
+
+    renderCart();
   </script>
 </body>
 </html>
